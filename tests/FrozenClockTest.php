@@ -137,6 +137,27 @@ final class FrozenClockTest extends TestCase
      * @return void
      */
     #[Test]
+    public function fractionalTimestampsKeepTheirInstantAcrossTheEpoch(): void
+    {
+        $utc = new DateTimeZone('UTC');
+        foreach ([
+            [-1.25, '1969-12-31 23:59:58.750000'],
+            [-1, '1969-12-31 23:59:59.000000'],
+            [-0.9999999, '1969-12-31 23:59:59.000000'],
+            [-0.25, '1969-12-31 23:59:59.750000'],
+            [0, '1970-01-01 00:00:00.000000'],
+            [0.25, '1970-01-01 00:00:00.250000'],
+            [0.9999999, '1970-01-01 00:00:01.000000'],
+        ] as [$timestamp, $expected]) {
+            $now = (new FrozenClock($timestamp))->now();
+            self::assertSame($expected, $now->setTimezone($utc)->format('Y-m-d H:i:s.u'));
+        }
+    }
+
+    /**
+     * @return void
+     */
+    #[Test]
     public function nowWithInvalidTimestampWillThrowException(): void
     {
         $this->expectException(InvalidArgumentException::class);

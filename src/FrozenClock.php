@@ -18,6 +18,7 @@ declare(strict_types=1);
 
 namespace FastForward\Clock;
 
+use DateMalformedStringException;
 use InvalidArgumentException;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -68,14 +69,10 @@ final readonly class FrozenClock implements ClockInterface
      */
     private function fromTimestamp(float|int $timestamp): DateTimeImmutable
     {
-        $dateTime = DateTimeImmutable::createFromFormat(
-            'U.u',
-            \sprintf('%.6F', $timestamp),
-            new DateTimeZone('UTC'),
-        );
-
-        if (false === $dateTime) {
-            throw new InvalidArgumentException('Invalid timestamp.');
+        try {
+            $dateTime = new DateTimeImmutable(\sprintf('@%.6F', $timestamp));
+        } catch (DateMalformedStringException $exception) {
+            throw new InvalidArgumentException('Invalid timestamp.', 0, $exception);
         }
 
         return $dateTime->setTimezone(new DateTimeZone(date_default_timezone_get()));
