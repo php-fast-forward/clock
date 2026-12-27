@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.5] - 2026-12-24
+
+### Fixed
+
+- Preserve negative fractional timestamps in FrozenClock at microsecond precision. ([#23](https://github.com/php-fast-forward/clock/pull/23), [#22](https://github.com/php-fast-forward/clock/issues/22))
+
 ## [1.1.4] - 2026-11-25
 
 ### Changed
@@ -72,6 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **Full Changelog**: https://github.com/php-fast-forward/clock/commits/v1.0.0
 
+[1.1.5]: https://github.com/php-fast-forward/clock/compare/v1.1.3...v1.1.5
 [1.1.4]: https://github.com/php-fast-forward/clock/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/php-fast-forward/clock/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/php-fast-forward/clock/compare/v1.1.1...v1.1.2
