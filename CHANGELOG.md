@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-28
+
+### Added
+
+- Configure Renovate to propose stable GitHub skill source updates from `skills.json` using caret constraints without a `v` prefix, preserving local sources and Dependabot ownership of other dependencies. ([#28](https://github.com/php-fast-forward/clock/pull/28))
+
 ## [1.1.6] - 2026-12-28
 
 ### Changed
@@ -84,6 +90,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **Full Changelog**: https://github.com/php-fast-forward/clock/commits/v1.0.0
 
+[1.2.0]: https://github.com/php-fast-forward/clock/compare/v1.1.6...v1.2.0
 [1.1.6]: https://github.com/php-fast-forward/clock/compare/v1.1.5...v1.1.6
 [1.1.5]: https://github.com/php-fast-forward/clock/compare/v1.1.3...v1.1.5
 [1.1.4]: https://github.com/php-fast-forward/clock/compare/v1.1.3...v1.1.4
